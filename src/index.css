@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* Tùy chỉnh thanh cuộn */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* Các class dùng chung (An toàn, không gây lỗi compiler) */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.shadow-soft {
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+}
+
+/* Ẩn logo reCAPTCHA của Firebase cho gọn màn hình */
+.grecaptcha-badge {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* ===== SCROLL PERFORMANCE OPTIMIZATION ===== */
+/* Tạo GPU layer cho các animated element để tránh repaint */
+html {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* contain: layout giới hạn phạm vi layout recalculation của từng card */
+.product-card-contain {
+  contain: layout style;
+}
+
+/* Đảm bảo image transitions không gây layout shift */
+img {
+  will-change: auto;
+}
+
+/* Tối ưu các card animated */
+.group {
+  transform: translateZ(0);
+}
+:root { font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #182e29; background: #f7f8f5; }
+@theme { --font-sans: 'Be Vietnam Pro', system-ui, sans-serif; --font-heading: 'Be Vietnam Pro', system-ui, sans-serif; --breakpoint-xs: 30rem; }
+.shop-shell { background: #f7f8f5; }
+.shop-hero { display:grid; grid-template-columns: 1.15fr .85fr; align-items:center; min-height:340px; border-radius:28px; background:#e6eee2; overflow:hidden; position:relative; }
+.hero-copy {padding:clamp(24px,5vw,64px); position:relative; z-index:1;}
+.hero-kicker,.shop-eyebrow {font-size:11px; letter-spacing:.14em; font-weight:800; color:#327368;}
+.hero-kicker {display:inline-flex; align-items:center; gap:7px; border:1px solid #c6d7c8; padding:8px 12px; border-radius:30px; background:#f7fbf3;}
+.hero-dot {height:7px;width:7px;border-radius:50%;background:#398879;}
+.hero-copy h1 {font-size:clamp(30px,4.3vw,60px); font-weight:800; line-height:1.16; letter-spacing:-.045em; color:#183f36; margin:20px 0 16px;}
+.hero-copy h1 span {color:#52836e;}
+.hero-copy p {font-size:clamp(13px,1.3vw,16px); color:#52675b; max-width:510px; line-height:1.8;}
+.hero-cta {display:inline-flex; align-items:center; gap:16px; background:#135c50; color:white; padding:14px 20px; border-radius:12px; font-weight:700; margin-top:24px; transition:background .2s;}
+.hero-cta:hover {background:#0b443b;}
+.hero-features {display:flex; gap:18px; flex-wrap:wrap; color:#52675b; margin-top:22px; font-size:12px; font-weight:600;}
+.hero-features span {display:flex; gap:6px; align-items:center;}
+.hero-art {position:relative; display:grid; place-items:center; min-height:340px; align-self:stretch; overflow:hidden; background:linear-gradient(130deg,transparent,#c6d9bf);}
+.hero-orbit {position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid #adc5ad; background:#d4e3ca;}
+.hero-orbit.second {width:405px;height:405px;background:transparent;}
+.hero-art-label {position:absolute;top:28px;right:30px;font-size:11px;line-height:1.4;letter-spacing:.18em;font-weight:800;color:#47775e;text-align:right;}
+.hero-illustration {position:relative;width:min(95%,420px);z-index:1;}
+.hero-art-chip {position:absolute;bottom:25px;right:25px;background:#fffdf5;border:1px solid #e0e5d7;box-shadow:0 8px 24px #264a3820;display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:13px;font-size:12px;font-weight:700;color:#326252;z-index:2;}
+.category-strip {display:flex;overflow-x:auto;gap:10px;padding:2px 1px 8px;scrollbar-width:thin;}
+.category-pill {flex:1 0 112px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;min-height:100px;padding:12px 9px;background:white;border:1px solid #e3e8e0;border-radius:15px;font-size:12px;font-weight:700;color:#45534e;text-align:center;transition:background .2s,border .2s;}
+.category-icon {display:flex;align-items:center;justify-content:center;width:39px;height:39px;border-radius:13px;background:#f0f3eb;font-size:23px;color:#135c50;}
+.category-pill.selected {background:#e5f1e9;border-color:#6b9f8c;color:#135c50;}
+.category-pill:hover {border-color:#6b9f8c;}
+.shop-empty {background:white;border:1px dashed #cbd5cb;border-radius:20px;text-align:center;color:#64748b;padding:48px 20px;}
+@media(max-width:700px){.shop-hero{grid-template-columns:1fr;border-radius:20px}.hero-copy{padding:25px 22px 10px}.hero-art{min-height:220px;max-height:250px}.hero-illustration{width:280px}.hero-orbit{width:230px;height:230px}.hero-orbit.second{width:280px;height:280px}.hero-art-label{top:15px;right:15px;font-size:9px}.hero-art-chip{bottom:12px;right:12px;font-size:10px;padding:8px}.category-pill{flex-basis:104px;min-height:93px}.hero-features{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

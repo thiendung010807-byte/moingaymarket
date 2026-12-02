@@ -2,6 +2,7 @@ export const SHOP = {
   name: import.meta.env.VITE_SHOP_NAME || 'Mỗi Ngày Market',
   email: import.meta.env.VITE_SHOP_EMAIL || '',
   phone: import.meta.env.VITE_SHOP_PHONE || '',
+  address: import.meta.env.VITE_SHOP_ADDRESS || '',
   bankCode: import.meta.env.VITE_BANK_CODE || '',
   bankName: import.meta.env.VITE_BANK_NAME || '',
   bankAccount: import.meta.env.VITE_BANK_ACCOUNT || '',

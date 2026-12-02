@@ -22,3 +22,10 @@ Website bán lẻ hàng tiêu dùng (React, Vite, Firebase, Vercel). Tên thươ
 ## Kiểm tra trước khi kinh doanh
 
 Kiểm thử đăng nhập Google, thêm/sửa sản phẩm, ảnh, thanh toán COD, đơn khách, hủy đơn, phân quyền quản trị và kết nối Vercel/Firebase. Đối soát giá, phí giao hàng và chứng từ. Mẫu rules dành cho mô hình dữ liệu này cần kiểm tra bằng Emulator trước khi vận hành. Không có thông tin đăng nhập hoặc môi trường thật đi kèm source.
+
+## Xuất hóa đơn bán hàng
+
+- Quản trị viên: `/admin` → Đơn hàng → Xuất hóa đơn (cột Thanh toán). Khách: `/my-orders` → Xuất hóa đơn trên đơn của chính mình. Dữ liệu lấy từ đơn đã lưu, không lấy giá sản phẩm hiện tại.
+- Chọn **In / Lưu PDF** trong bản xem trước, sau đó chọn máy in hoặc Lưu dưới dạng PDF trong hộp thoại của trình duyệt. Khổ A4 mặc định; có thể tắt đầu/chân trang trình duyệt để bản in đẹp hơn. Trên điện thoại, tùy hệ điều hành mà chọn In hoặc lưu PDF qua hộp thoại chia sẻ/in.
+- Không cần API, thư viện mới, thay đổi Firestore Rules hoặc Google Apps Script. Các đơn đã lưu trước đó cũng dùng được. `VITE_SHOP_ADDRESS` là biến công khai tùy chọn để hiện địa chỉ cửa hàng trên phiếu.
+- Tiền hàng lấy từ đơn lưu tại Firestore; phí giao hàng chưa xác nhận được thể hiện riêng, không tự coi là 0. Đơn hủy được ghi rõ. Không có dữ liệu đối soát thanh toán nên không tự đánh dấu đã trả tiền. Đây là phiếu bán hàng nội bộ, không phải hóa đơn điện tử thuế.

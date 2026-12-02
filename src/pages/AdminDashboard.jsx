@@ -1,3 +1,4 @@
+import InvoiceButton from '../components/InvoiceButton';
 import { CATEGORIES as AVAILABLE_CATEGORIES } from '../config/shop';
 import React, { useState, useEffect } from 'react';
 import { db } from '../config/firebase';
@@ -381,6 +382,7 @@ useEffect(() => {
                       <td className="p-5 align-top">
                         <p className="font-bold text-teal-600 text-lg">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.total)}</p>
                         <span className="text-[10px] font-bold px-2 py-1 rounded bg-slate-100 uppercase">{order.paymentMethod}</span>
+                        <div className="mt-2"><InvoiceButton order={order}/></div>
                         {order.proofLink && <a href={order.proofLink} target="_blank" rel="noreferrer" className="block mt-2 text-xs text-blue-600 underline">Xem Bill CK</a>}
                       </td>
                       <td className="p-5 align-top">

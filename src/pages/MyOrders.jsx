@@ -1,3 +1,4 @@
+import InvoiceButton from '../components/InvoiceButton';
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { db } from '../config/firebase';
@@ -205,6 +206,7 @@ export default function MyOrders() {
                     <p className="text-xs text-gray-400 mt-1">Đặt lúc: {order.createdAt?.toDate().toLocaleString('vi-VN')}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
+                    <InvoiceButton order={order}/>
                     {isCancelable && (
                       <button onClick={() => handleInitiateCancel(order)} className="text-sm font-semibold text-red-500 hover:text-red-700 hover:bg-red-50 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
                         <AlertCircle className="w-4 h-4"/> Hủy đơn
